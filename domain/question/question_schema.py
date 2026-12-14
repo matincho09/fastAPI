@@ -10,7 +10,7 @@ class Question(BaseModel):
     content: str
     create_date: datetime.datetime
     answers: list[Answer] = []
-    user : User | None
+    user: User | None
 
 class QuestionCreate(BaseModel):
     subject: str
@@ -25,4 +25,12 @@ class QuestionList(BaseModel):
     total: int = 0
     # 변수명: 자료형 = 기본값
     question_list: list[Question] = []
+
+class QuestionUpdate(QuestionList):
+    def __init__(self, /, **data: Any):
+        super().__init__(null, data)
+        self.content = None
+        self.subject = None
+
+    question_id: int
 

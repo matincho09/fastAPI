@@ -26,5 +26,5 @@ class Token(BaseModel):
 
 class User(BaseModel):
     id: int
-    username : str
-    email : str
+    username: str
+    email: str
