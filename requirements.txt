@@ -1,0 +1,20 @@
+# FastAPI Pybo classroom environment
+# Target Python: 3.10.x
+# Core book stack: FastAPI 0.85.1 / SQLAlchemy 1.4.x / Pydantic 1.x
+# Install: python -m pip install -r requirements.txt
+
+#fastapi==0.85.1
+fastapi==0.142.1
+uvicorn==0.19.0
+SQLAlchemy==1.4.41
+alembic==1.8.1
+#pydantic[email]==1.10.2
+pydantic[email]==2.13.5
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+python-multipart==0.0.5
+python-jose[cryptography]==3.3.0
+psycopg2-binary==2.9.5
+python-dotenv==0.21.0
+
+
