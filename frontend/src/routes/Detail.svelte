@@ -3,13 +3,14 @@
     import Error from "../components/Error.svelte"
     import { link, push } from 'svelte-spa-router'
     import { is_login, username } from "../lib/store"
+    import { marked } from 'marked'
     import moment from 'moment/min/moment-with-locales' 
-    moment.locale('ko')    
+    moment.locale('ko')
 
     export let params = {}
-    //Detail 컴포넌트를 호출할때 전달한 파라미터 값을 읽으려면 다음과 같이 params 변수를 선언
-    let question_id = params.question_id
-    let question = {answers:[], voter:[]} 
+	//Detail 컴포넌트를 호출할때 전달한 파라미터 값을 읽으려면 다음과 같이 params 변수를 선언
+    let question_id = params.question_id 
+    let question = {answers:[], voter:[], content: ''} 
     let content = ""
     let error = {detail:[]}
 
@@ -107,11 +108,13 @@
 </script>
 
 <div class="container my-3"> 
-    <!-- 질 문 -->
+    <!-- 질문 -->
     <h2 class="border-bottom py-2">{question.subject}</h2> 
     <div class="card my-3">
         <div class="card-body">
-            <div class="card-text" style="white-space: pre-line;">{question.content}</div>
+            <div class="card-text">
+                {@html marked.parse(question.content)}
+            </div>
             <div class="d-flex justify-content-end">
                 {#if question.modify_date }
                 <div class="badge bg-light text-dark p-2 text-start mx-3"> 
@@ -143,12 +146,15 @@
         push('/')
     }}">목록으로</button>
 
-    <!-- 답 변 목 록 -->
+    <!-- 답변목록 -->
     <h5 class="border-bottom my-3 py-2">{question.answers.length}개의 답변이 있습니다.</h5>
     {#each question.answers as answer} 
     <div class="card my-3">
         <div class="card-body">
-            <div class="card-text" style="white-space: pre-line;">{answer.content}</div>
+            <div class="card-text">
+                {@html marked.parse(answer.content)}
+            </div>
+
             <div class="d-flex justify-content-end">
                 {#if answer.modify_date }
                 <div class="badge bg-light text-dark p-2 text-start mx-3"> 
